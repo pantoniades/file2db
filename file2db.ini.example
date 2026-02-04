@@ -1,0 +1,33 @@
+# File2DB Configuration File
+# Place this file as 'file2db.ini' in your current directory or ~/.file2db.ini
+# 
+# Each section defines a named database configuration that can be referenced
+# with the --db option in the CLI.
+
+[local]
+host = localhost
+port = 3306
+user = example
+password = M00zample&
+database = testdb 
+
+# Minimal configuration (no password, no database)
+[minimal]
+host = localhost
+port = 3306
+
+# Configuration with environment variable for password
+[secure]
+host = localhost
+port = 3306
+user = myuser
+password = ${DB_PASSWORD}  # Reads from environment variable DB_PASSWORD
+database = mydb
+
+# Alternative: use 'schema' instead of 'database' (both work)
+[alternative]
+host = localhost
+port = 3306
+user = myuser
+password = mypass
+schema = myschema
